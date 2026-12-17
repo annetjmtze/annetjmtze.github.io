@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annet Martínez · Portafolio</title>
+<meta name="claude:search" content="Portafolio interactivo de una estudiante de Ingeniería en Tecnologías de la Información y Comunicaciones, con estética editorial en rosa, lila y amarillo pastel. Tiene intro con logo trazado a mano, tarjetas flotantes en 3D, texto que se escribe al hacer scroll, tarjetas colgantes, abanico de tarjetas, sellos en forma de flor y un cielo de atardecer con tarjetas de vidrio. Muestra proyectos de IA, web, bases de datos, redes y señales; también llamado portfolio o CV web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Courier+Prime:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pink:#f8c8dc;--pinkd:#e98bb5;--lil:#cdb8f5;--lild:#9a7fe0;--yel:#fbeaa0;--cream:#fffaf1;--deep:#2b1f45;--ink:#2b1f45;--mute:#6b5e85}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(36px,6vw,64px);text-align:center}
+.mono{font-family:"Courier Prime",ui-monospace,monospace}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:96px 0;position:relative}
+:focus-visible{outline:3px solid var(--pinkd);outline-offset:3px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#loader{position:fixed;inset:0;z-index:100;background:var(--deep);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#loader.out{opacity:0;visibility:hidden}
+#loader svg{width:140px}
+#loader path{fill:none;stroke:var(--pink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.4s ease forwards}
+#loader circle{fill:var(--yel);opacity:0;animation:pop .3s 1.3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1}}
+</style>
+<div id="loader" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M28 84c10-28 22-50 30-50 9 0 2 34 9 40 6 5 14-30 22-30 6 0 4 22 4 40"/><circle cx="96" cy="26" r="6"/></svg></div>
+
+<style>
+.pill{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 18px;border-radius:99px;background:rgba(255,250,241,.82);backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(43,31,69,.18);width:max-content;max-width:calc(100% - 24px)}
+.pill .logo{font-family:Caveat,cursive;font-size:28px;color:var(--pinkd);margin-right:10px;text-decoration:none;line-height:1}
+.pill .lk{display:flex;overflow-x:auto}
+.pill .lk a{text-decoration:none;padding:10px 12px;font-size:14px;font-weight:500;white-space:nowrap;border-radius:99px}
+.pill .lk a:hover{background:var(--lil)}
+.pill .go{background:var(--ink);color:var(--yel);padding:10px 18px;border-radius:99px;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+@media(max-width:720px){.pill .lk{display:none}}
+</style>
+<nav class="pill"><a class="logo" href="#top">annet</a><div class="lk"><a href="#sobre">Sobre mí</a><a href="#areas">Áreas</a><a href="#proyectos">Proyectos</a><a href="#caso">Caso</a><a href="#trayectoria">Trayectoria</a></div><a class="go" href="#hablemos">Hablemos</a></nav>
+
+<style>
+.hero{background:var(--deep);color:var(--cream);min-height:100svh;display:grid;place-items:center;overflow:hidden;perspective:1100px;padding:110px 0 70px}
+.float{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
+.fc{position:absolute;width:clamp(96px,13vw,170px);aspect-ratio:3/4;border-radius:12px;box-shadow:0 24px 50px rgba(0,0,0,.45);animation:bob 7s ease-in-out infinite;will-change:transform}
+.fc .in{width:100%;height:100%;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;font-weight:800;line-height:.95;color:var(--ink)}
+.fc .in small{font:700 10px "Courier Prime",monospace;opacity:.7}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -18px}}
+.hc{position:relative;z-index:2;text-align:center;max-width:780px;padding:0 20px}
+.hc .eye{font-family:"Courier Prime",monospace;font-size:clamp(17px,2.2vw,22px);letter-spacing:.04em;min-height:1.6em;color:var(--yel)}
+.hc .eye i{display:inline-block;width:.6em;height:1.1em;background:var(--pink);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hc h1{font-size:clamp(44px,8vw,104px);margin:18px 0 18px;font-weight:800}
+.hc h1 span{display:block;color:var(--pink);font-family:Caveat,cursive;font-weight:600;font-size:.62em;letter-spacing:0;margin-bottom:-.15em}
+.hc p{font-size:clamp(16px,1.6vw,19px);color:#e3d9f7;margin:0 auto 28px;max-width:48ch}
+.dots{display:flex;justify-content:center;gap:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--lil);opacity:.5}.dots i:first-child{background:var(--pink);opacity:1}
+.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:13px "Courier Prime",monospace;color:var(--lil);z-index:2}
+</style>
+<header class="hero" id="top">
+  <div class="float" id="float"></div>
+  <div class="hc">
+    <div class="eye" aria-live="polite"><span id="tw"></span><i></i></div>
+    <h1><span>hola, soy</span>Annet Martínez</h1>
+    <p>Estudiante de Ingeniería en Tecnologías de la Información y Comunicaciones en el TecNM Morelia. Construyo bots con IA, apps web y bases de datos que sí aguantan.</p>
+    <div class="dots"><i></i><i></i><i></i></div>
+  </div>
+  <div class="scroll-hint">desliza ↓</div>
+</header>
+
+<style>
+#sobre{background:var(--cream);padding:120px 0}
+#sobre .g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+@media(max-width:820px){#sobre .g{grid-template-columns:minmax(0,1fr)}}
+.portrait{aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,var(--lil),var(--pink) 60%,var(--yel));position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 30px 60px rgba(154,127,224,.35)}
+.portrait b{font-family:Caveat,cursive;font-size:clamp(110px,16vw,190px);color:var(--cream);line-height:1;text-shadow:0 6px 0 var(--pinkd)}
+.portrait span{position:absolute;bottom:16px;left:16px;right:16px;background:rgba(255,250,241,.85);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:500}
+.manif{font-family:"Courier Prime",monospace;font-size:clamp(20px,2.4vw,30px);line-height:1.45;text-transform:uppercase;letter-spacing:.02em}
+.manif .w{opacity:.14;transition:opacity .25s}.manif .w.on{opacity:1}
+.manif .w.hl{background:linear-gradient(transparent 55%,var(--yel) 55%)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.facts span{background:var(--lil);border-radius:99px;padding:8px 16px;font-weight:500;font-size:15px}
+.facts span:nth-child(2n){background:var(--pink)}.facts span:nth-child(3n){background:var(--yel)}
+</style>
+<section id="sobre"><div class="wrap g">
+  <div class="portrait rv"><b>A</b><span>Morelia, Michoacán · Ingeniería en TIC</span></div>
+  <div>
+    <p class="manif" id="manif">Annet es ingeniera en formación. Le gusta llevar una idea de la libreta a producción: diseña la base de datos, escribe el código, conecta la inteligencia artificial y lo despliega en la nube. Aprende construyendo, y cada proyecto termina funcionando de verdad.</p>
+    <div class="facts"><span id="f1">16 repositorios públicos</span><span>Python · C# · JavaScript</span><span>PostgreSQL · YugabyteDB</span><span>Claude API</span><span>Docker · Railway · Supabase</span></div>
+  </div>
+</div></section>
+
+<style>
+#areas{background:var(--pink);overflow:hidden;padding-bottom:120px}
+#areas .sub{text-align:center;max-width:56ch;margin:14px auto 0;color:#5b3a5a}
+.rod{height:6px;background:var(--ink);border-radius:9px;margin:60px auto 0;max-width:1100px;position:relative}
+.hang{display:flex;justify-content:space-between;gap:12px;max-width:1100px;margin:0 auto;padding:0 2%}
+.hg{flex:1 1 0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite}
+.hg:nth-child(2){animation-delay:-1s}.hg:nth-child(3){animation-delay:-2.2s}.hg:nth-child(4){animation-delay:-.6s}.hg:nth-child(5){animation-delay:-3s}
+.hg::before{content:"";width:2px;background:var(--ink);opacity:.6}
+.hg:nth-child(1)::before{height:40px}.hg:nth-child(2)::before{height:90px}.hg:nth-child(3)::before{height:56px}.hg:nth-child(4)::before{height:100px}.hg:nth-child(5)::before{height:48px}
+@keyframes swing{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.hg button{width:100%;max-width:210px;aspect-ratio:4/5;border:0;border-radius:14px;padding:16px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 30px rgba(43,31,69,.25);transition:transform .3s}
+.hg button:hover,.hg button:focus-visible{transform:scale(1.07) rotate(-2deg)}
+.hg button b{font-size:clamp(15px,1.7vw,20px);text-transform:uppercase;font-weight:800;line-height:1}
+.hg button small{font-size:13px;line-height:1.35}
+.hg button i{font-style:normal;font:700 12px "Courier Prime",monospace}
+.hg:nth-child(1) button{background:var(--deep);color:var(--pink)}.hg:nth-child(2) button{background:var(--cream)}.hg:nth-child(3) button{background:var(--lild);color:var(--cream)}.hg:nth-child(4) button{background:var(--yel)}.hg:nth-child(5) button{background:var(--lil)}
+@media(max-width:760px){.rod{display:none}.hang{flex-wrap:wrap;justify-content:center;gap:24px}.hg{flex:0 0 42%;animation:none}.hg::before{display:none}}
+</style>
+<section id="areas"><div class="wrap">
+  <h2 class="rv">Áreas</h2>
+  <p class="sub rv">Lo que sé hacer, colgado en su lugar. Toca una tarjeta para ver solo esos proyectos.</p>
+  <div class="rod"></div>
+  <div class="hang" id="hang"></div>
+</div></section>
+
+<style>
+#proyectos{background:var(--cream)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 36px}
+.fl button{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--ink);background:transparent;font-weight:600}
+.fl button[aria-pressed=true]{background:var(--ink);color:var(--yel)}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,230px);gap:10px}
+@media(max-width:900px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ps{position:relative;border:0;border-radius:16px;overflow:hidden;padding:0;text-align:left;cursor:pointer}
+.ps.w2{grid-column:span 2}.ps.h2{grid-row:span 2}
+.ps .art{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ps:hover .art{transform:scale(1.06)}
+.ps .cap{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:end;gap:8px}
+.ps .cap b{font-size:clamp(18px,2vw,28px);font-weight:800;line-height:.95;text-transform:uppercase}
+.ps .cap small{font:700 12px "Courier Prime",monospace;background:rgba(255,250,241,.85);color:var(--ink);padding:4px 8px;border-radius:99px;white-space:nowrap}
+.ps .art svg{position:absolute;right:-6%;top:-6%;width:70%;height:auto;opacity:.9}
+.hidden{display:none}
+</style>
+<section id="proyectos"><div class="wrap">
+  <h2 class="rv">Proyectos</h2>
+  <div class="fl" id="fl"></div>
+  <div class="mosaic" id="mosaic"></div>
+</div></section>
+
+<style>
+#caso{background:var(--lil);padding:0}
+.fanwrap{height:300vh;position:relative}
+.fanstick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:80px 16px 24px}
+.fanstick h2{margin-bottom:6px}
+.fanstick .sub{text-align:center;max-width:52ch;margin:0 auto 26px;color:#3f2f63}
+.fan{position:relative;width:min(240px,46vw);aspect-ratio:3/4}
+.fcard{position:absolute;inset:0;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px rgba(43,31,69,.3);border:0;text-align:left;transform-origin:50% 120%;transition:box-shadow .3s}
+.fcard b{font-size:clamp(18px,2.4vw,26px);font-weight:800;line-height:1;text-transform:uppercase}
+.fcard small{font:700 12px "Courier Prime",monospace}
+.fcard p{margin:0;font-size:14px;line-height:1.35}
+.fcard[aria-pressed=true]{box-shadow:0 0 0 4px var(--yel),0 20px 40px rgba(43,31,69,.3)}
+.fdet{max-width:640px;margin:64px auto 0;background:var(--cream);border-radius:18px;padding:18px 22px;min-height:110px}
+.fdet b{font-size:20px}.fdet p{margin:6px 0 0;color:var(--mute)}
+.fdet a{font-weight:700;color:var(--lild)}
+@media(max-height:700px){.fdet{display:none}}
+</style>
+<section id="caso"><div class="fanwrap" id="fanwrap"><div class="fanstick">
+  <h2>De una API a Dr. Ahorro</h2>
+  <p class="sub">Cinco repositorios, una sola idea: consultar medicamentos en México. Desliza para abrir el abanico y toca cada etapa.</p>
+  <div class="fan" id="fan"></div>
+  <div class="fdet" id="fdet" aria-live="polite"></div>
+</div></div></section>
+
+<style>
+#trayectoria{color:var(--cream);overflow:hidden;background:linear-gradient(180deg,#3a2a66 0%,#8c6fd6 32%,#f2a7c8 58%,#fbe3a0 70%,#c9a9e8 71%,#7d63c4 100%);padding:110px 0 120px}
+.sun{position:absolute;left:50%;top:52%;width:clamp(160px,22vw,300px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff6c9,#fbe08a 60%,rgba(251,224,138,0) 72%)}
+.waves{position:absolute;left:0;right:0;top:71%;bottom:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.18) 0 2px,transparent 2px 14px)}
+#trayectoria h2{position:relative;text-shadow:0 4px 30px rgba(43,31,69,.4)}
+.glass{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:48px}
+.gl{background:rgba(43,31,69,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:20px;color:var(--cream);text-shadow:0 1px 8px rgba(43,31,69,.35)}
+.gl small{font:700 13px "Courier Prime",monospace;color:var(--yel)}
+.gl b{display:block;font-size:22px;margin:6px 0 4px}
+.gl p{margin:0;font-size:15px}
+</style>
+<section id="trayectoria"><div class="sun"></div><div class="waves"></div><div class="wrap">
+  <h2 class="rv">Trayectoria 2026</h2>
+  <div class="glass" id="glass"></div>
+</div></section>
+
+<style>
+#habilidades{background:var(--cream)}
+#habilidades .sub{text-align:center;max-width:56ch;margin:14px auto 40px;color:var(--mute)}
+.flowers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,190px),1fr));gap:18px;justify-items:center}
+.fw{position:relative;width:100%;max-width:210px;aspect-ratio:1;transition:transform .5s}
+.fw:hover{transform:rotate(18deg) scale(1.04)}
+.fw svg{position:absolute;inset:0;width:100%;height:100%}
+.fw div{position:absolute;inset:18%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fw b{font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1}
+.fw span{font-size:14px;font-weight:600;line-height:1.15}
+.fw small{font:12px "Courier Prime",monospace;opacity:.75;margin-top:3px}
+</style>
+<section id="habilidades"><div class="wrap">
+  <h2 class="rv">Habilidades</h2>
+  <p class="sub rv">Cada sello cuenta en cuántos proyectos de este portafolio usé la tecnología.</p>
+  <div class="flowers" id="flowers"></div>
+</div></section>
+
+<style>
+#hablemos{background:var(--pink);text-align:center;padding:120px 0 60px}
+#hablemos .q{font-family:"Courier Prime",monospace;font-size:15px}
+.big{display:inline-block;margin:18px 0 18px;font-size:clamp(48px,11vw,140px);font-weight:800;line-height:1;background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:999px;padding:.12em .45em;text-decoration:none;box-shadow:0 10px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.big:hover{transform:translateY(6px);box-shadow:0 4px 0 var(--ink)}
+#hablemos p{max-width:50ch;margin:10px auto 34px;color:#5b3a5a}
+.ct{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ct a,.ct button{min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:99px;background:var(--ink);color:var(--yel);text-decoration:none;font-weight:600;border:0}
+.ct button{background:var(--lil);color:var(--ink)}
+footer{background:var(--pink);padding:40px 0 30px;font-size:14px;color:#5b3a5a}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(43,31,69,.2);padding-top:18px}
+</style>
+<section id="hablemos"><div class="wrap">
+  <div class="q">¿tienes una idea, una vacante o un proyecto?</div>
+  <a class="big" href="https://www.linkedin.com/in/annet-jaquelyn-mart%C3%ADnez-espinosa-76a7733a7/" target="_blank" rel="noopener">HABLEMOS</a>
+  <p>Busco prácticas profesionales, residencia y proyectos freelance en desarrollo web, automatización con IA y bases de datos.</p>
+  <div class="ct">
+    <a href="https://www.linkedin.com/in/annet-jaquelyn-mart%C3%ADnez-espinosa-76a7733a7/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/annetjmtze" target="_blank" rel="noopener">GitHub · @annetjmtze</a>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Annet Jaquelyn Martínez Espinosa</span><span>Ingeniería en TIC · TecNM Instituto Tecnológico de Morelia</span></div></footer>
+
+<style>
+dialog{border:0;border-radius:24px;padding:0;max-width:700px;width:calc(100% - 24px);max-height:88vh;background:var(--cream);color:var(--ink);box-shadow:0 30px 80px rgba(43,31,69,.45)}
+dialog::backdrop{background:rgba(43,31,69,.6);backdrop-filter:blur(4px)}
+.dh{padding:28px 24px 22px;position:relative}
+.dh small{font:700 13px "Courier Prime",monospace}
+.dh h3{font-size:clamp(30px,5vw,44px);font-weight:800;text-transform:uppercase;margin-top:6px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,250,241,.8);font-size:22px}
+.db{padding:22px 24px 28px}
+.db p{margin:0 0 14px}.db h4{font-size:17px;margin:16px 0 6px}.db ul{margin:0;padding-left:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--lil)}
+.db .act{display:inline-flex;align-items:center;min-height:46px;margin-top:20px;padding:0 20px;border-radius:99px;background:var(--ink);color:var(--yel);text-decoration:none;font-weight:600}
+.db .note{color:var(--mute);font-size:14px;margin-top:18px}
+</style>
+<dialog id="dlg" aria-labelledby="dlgt"><div class="dh" id="dlgh"><small id="dlgk"></small><h3 id="dlgt"></h3><button class="x" id="dlgx" aria-label="Cerrar">×</button></div><div class="db" id="dlgb"></div></dialog>
+
+<script>
+{
+const GH='https://github.com/annetjmtze/';
+const C={p:'#f8c8dc',pd:'#e98bb5',l:'#cdb8f5',ld:'#9a7fe0',y:'#fbeaa0',c:'#fffaf1',d:'#2b1f45'};
+const AREAS=[
+ {id:'ia',n:'IA y bots',d:'LLMs, OCR, scraping y bots de Telegram y WhatsApp.'},
+ {id:'web',n:'Desarrollo web',d:'Apps, plataformas y landing pages a la medida.'},
+ {id:'datos',n:'Bases de datos',d:'PostgreSQL, Supabase y clusters distribuidos.'},
+ {id:'redes',n:'Redes',d:'VLANs, enrutamiento y contenedores en red.'},
+ {id:'senales',n:'Señales',d:'Fourier, SDR y procesamiento en Python.'}
+];
+const ICON={
+ ia:'<svg viewBox="0 0 100 100"><rect x="18" y="26" width="64" height="48" rx="16" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="38" cy="50" r="6" fill="currentColor"/><circle cx="62" cy="50" r="6" fill="currentColor"/><path d="M50 26V12" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="10" r="5" fill="currentColor"/></svg>',
+ web:'<svg viewBox="0 0 100 100"><rect x="12" y="20" width="76" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="6"/><path d="M12 36h76" stroke="currentColor" stroke-width="6"/><path d="M38 52l-10 9 10 9M62 52l10 9-10 9" fill="none" stroke="currentColor" stroke-width="6"/></svg>',
+ datos:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6"><ellipse cx="50" cy="24" rx="30" ry="10"/><path d="M20 24v52c0 6 13 10 30 10s30-4 30-10V24M20 50c0 6 13 10 30 10s30-4 30-10"/></svg>',
+ redes:'<svg viewBox="0 0 100 100" fill="currentColor" stroke="currentColor" stroke-width="5"><path d="M50 22L22 74M50 22l28 52M22 74h56" fill="none"/><circle cx="50" cy="20" r="9"/><circle cx="20" cy="76" r="9"/><circle cx="80" cy="76" r="9"/></svg>',
+ senales:'<svg viewBox="0 0 100 100"><path d="M6 50c8-30 14-30 22 0s14 30 22 0 14-30 22 0 14 30 22 0" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>',
+ juegos:'<svg viewBox="0 0 100 100" fill="currentColor"><rect x="10" y="34" width="80" height="38" rx="19" fill="none" stroke="currentColor" stroke-width="6"/><path d="M30 44v18M21 53h18" stroke="currentColor" stroke-width="6"/><circle cx="66" cy="49" r="5"/><circle cx="76" cy="59" r="5"/></svg>'
+};
+const P=[
+ {id:'drahorro',t:'Dr. Ahorro',a:['ia'],k:'Proyecto personal',y:'Ago 2026',bg:C.d,fg:C.p,ic:'ia',sz:'w2 h2',s:'Bot de Telegram y WhatsApp que consulta precios de medicamentos en México con Claude, OCR y web scraping.',st:['Python','Claude API','OCR','Web scraping','Telegram','WhatsApp'],r:GH+'Dr_Ahorro',
+  l:'Asistente conversacional que responde dudas sobre medicamentos y compara precios públicos de farmacias. Se le puede escribir el nombre del medicamento o mandar una foto de la caja o la receta: el OCR extrae el texto y Claude estructura la respuesta.',
+  h:['El mismo núcleo atiende Telegram y WhatsApp','OCR para leer fotos de recetas y cajas','Scraping de precios guardados en JSON','Respuestas estructuradas del LLM']},
+ {id:'petalo',t:'Pétalo',a:['web','datos','ia'],k:'Proyecto personal',y:'Nov 2026',bg:C.p,fg:C.d,ic:'web',sz:'h2',s:'App web de finanzas personales sincronizada entre celular y computadora.',st:['JavaScript','HTML/CSS','Supabase','Railway','Git'],r:null,
+  l:'Nació de mi hoja de cálculo de presupuesto mensual y la convertí en una app web propia con interfaz en español y estilo pastel, que uso a diario. Los datos se sincronizan con Supabase y la app vive en Railway.',
+  h:['Migración del hosting de Netlify a Railway','Sincronización entre dispositivos con Supabase','Base de precios de supermercado separada de los gastos']},
+ {id:'cafeit',t:'CAFEIT',a:['web','datos'],k:'Equipo de 5',y:'Dic 2026',bg:C.y,fg:C.d,ic:'web',sz:'',s:'Sistema web de pedidos en línea para la cafetería del ITM Campus 2.',st:['C#','Blazor','PostgreSQL','Supabase','Jira','Scrum'],r:'https://github.com/Shimadak0/CafeteriaWeb',
+  l:'Plataforma para que la comunidad del Campus 2 haga pedidos a la cafetería en línea. Trabajamos con Scrum en Jira y cerramos con una fase de pruebas de calidad y seguridad documentada.',
+  h:['Base de datos PostgreSQL en Supabase','Tablero Scrum en Jira','Informe de pruebas de calidad y seguridad']},
+ {id:'cluster',t:'Cluster distribuido',a:['datos','redes'],k:'Práctica en equipo',y:'Dic 2026',bg:C.ld,fg:C.c,ic:'datos',sz:'',s:'Nodo de un cluster con las computadoras del salón usando Docker y YugabyteDB.',st:['Docker','YugabyteDB','PostgreSQL','Linux'],r:null,
+  l:'Levanté un contenedor Docker conectado a la red física de mi computadora para unirlo a los nodos de mis compañeros y formar un cluster. Migramos el nodo de PostgreSQL a YugabyteDB para tener una base de datos distribuida real.',
+  h:['Red de contenedores en modo host','Migración de PostgreSQL a YugabyteDB','Nodos en Windows y Linux trabajando juntos']},
+ {id:'agente',t:'Agente Financiero',a:['ia'],k:'Reto de 48 h',y:'Jun 2026',bg:C.l,fg:C.d,ic:'ia',sz:'',s:'Bot de Telegram que extrae, suma y categoriza gastos escritos en lenguaje natural.',st:['Python','LLM','Telegram'],r:GH+'Agente_Financiero',
+  l:'Hecho en un reto de 48 horas: escribes tus gastos como hablas ("ayer 120 de tacos y 45 de camión") y el agente los separa, los suma y los clasifica.',
+  h:['Prompt diseñado para extraer montos y categorías','Prototipo funcional en dos días']},
+ {id:'cuidavida',t:'CuidaVida',a:['web','datos'],k:'Proyecto académico',y:'Mar 2026',bg:C.c,fg:C.d,ic:'datos',sz:'w2',s:'Plataforma web del sector salud para gestionar pacientes, procesos clínicos y documentación médica.',st:['HTML/CSS','JavaScript','PostgreSQL'],r:GH+'cuidavida1',
+  l:'Plataforma pensada para clínicas: registro de pacientes, seguimiento de procesos clínicos y documentación médica. Su base de datos después fue mi nodo en el cluster distribuido.',
+  h:['Modelado de datos para expedientes','Base reutilizada como nodo distribuido']},
+ {id:'ros',t:'Router on a Stick',a:['redes'],k:'Proyecto integrador',y:'Nov 2026',bg:C.d,fg:C.y,ic:'redes',sz:'',s:'VLANs enrutadas en un solo enlace troncal y enrutamiento dinámico RIP v2 en Packet Tracer.',st:['Cisco Packet Tracer','VLAN','RIP v2','Subnetting'],r:null,
+  l:'Red con varias VLANs enrutadas mediante subinterfaces en un solo puerto del router, conectada a otras redes con RIP v2. Incluye direccionamiento, configuración por CLI y pruebas de conectividad documentadas.',
+  h:['Subinterfaces 802.1Q','RIP versión 2','Reporte con evidencias']},
+ {id:'paseo',t:'Paseo',a:['web'],k:'Videojuego',y:'Oct 2026',bg:C.y,fg:C.d,ic:'juegos',sz:'',s:'Videojuego pixel-art con joystick, desplegado en Railway.',st:['JavaScript','HTML5 Canvas','Railway','Git'],r:GH+'Videojuego',
+  l:'Juego de exploración en pixel-art que se controla con joystick o teclado. Lo desarrollé en VS Code, con control de versiones en GitHub, y lo desplegué en Railway.',
+  h:['Animación de sprites','Soporte de joystick','Despliegue desde GitHub']},
+ {id:'sdr',t:'Señal RTL-SDR',a:['senales'],k:'Laboratorio',y:'Oct 2026',bg:C.pd,fg:C.c,ic:'senales',sz:'',s:'Procesamiento en Python de una captura IQ de radio definido por software.',st:['Python','NumPy','SDR','DSP'],r:GH+'AnalisisSenal',
+  l:'Prácticas de Análisis de Señales: lectura de una captura IQ de un receptor RTL-SDR, análisis en tiempo y frecuencia y reportes técnicos de cada práctica.',
+  h:['Datos IQ complejos','Espectros y análisis en frecuencia','Reportes técnicos']},
+ {id:'fourier',t:'Series de Fourier',a:['senales'],k:'Proyecto académico',y:'May 2026',bg:C.l,fg:C.d,ic:'senales',sz:'',s:'Estudio y visualización de series de Fourier en Python.',st:['Python','NumPy','Matplotlib'],r:GH+'mi_proyecto_fourier',
+  l:'Aproximación de señales con series de Fourier en Python, con gráficas de cómo converge la suma al agregar armónicos.',
+  h:['Cálculo numérico de coeficientes','Visualización de la convergencia']},
+ {id:'freelance',t:'Webs para negocios',a:['web'],k:'Freelance',y:'Dic 2026',bg:C.p,fg:C.d,ic:'web',sz:'w2',s:'Prototipos web para cafés, gimnasios y clínicas de Morelia.',st:['HTML/CSS','JavaScript','Diseño UI','Clientes'],r:null,
+  l:'Busco negocios de Morelia que se promocionan en redes, les construyo un prototipo a la medida (landing page, plataforma ligera o dashboard) y se lo presento sin compromiso. Llevo un seguimiento de contactos, demos y reuniones.',
+  h:['Nichos: cafés, gimnasios, clínicas y belleza','Prototipos a la medida','Seguimiento comercial medido']},
+ {id:'fund',t:'Fundamentos backend',a:['ia','web'],k:'Serie de retos',y:'Jun–Jul 2026',bg:C.c,fg:C.d,ic:'web',sz:'w2',s:'Consumo de APIs, variables de entorno y despliegue real en la nube.',st:['Python','requests','dotenv','Railway'],r:GH+'Deployment-Real-Railway',
+  l:'Retos que sentaron mis bases: APIs REST con manejo de errores HTTP, secretos fuera del código con variables de entorno y el primer despliegue de una app Python en Railway.',
+  h:['Errores HTTP y filtrado de datos','Secretos fuera del código','Despliegue en Railway']}
+];
+const BOT=[
+ {n:'LLM-APIS',m:'Jul',t:'Primera llamada a un LLM',d:'Una app en Python que pregunta a la API de Claude por un medicamento y exige la respuesta en JSON.',r:'LLM-APIS',bg:C.c},
+ {n:'Webhooks',m:'Jul',t:'Del script al bot',d:'El mismo motor vive ahora en un bot de Telegram que recibe mensajes por webhook.',r:'Webhooks-y-bots-conversacionales',bg:C.y},
+ {n:'Multicanal',m:'Jul',t:'Telegram y WhatsApp',d:'Separé el núcleo de los canales para que el bot conteste en las dos apps.',r:'Herramientas-y-usuarios',bg:C.p},
+ {n:'Scraping',m:'Jul',t:'Precios reales',d:'Un módulo de scraping consulta farmacias con sitio web y guarda los precios en JSON.',r:'Scraping-web-Farmacias',bg:C.ld,fg:C.c},
+ {n:'Dr. Ahorro',m:'Ago',t:'El producto completo',d:'Todo junto, más OCR: basta con mandar la foto de la receta.',r:'Dr_Ahorro',bg:C.d,fg:C.p}
+];
+const TL=[
+ {w:'Mar',t:'CuidaVida',d:'Mi primer sistema con base de datos de principio a fin.'},
+ {w:'May',t:'Series de Fourier',d:'Cálculo numérico y visualización en Python.'},
+ {w:'Jun – Jul',t:'Retos de backend e IA',d:'APIs, secretos, Railway, LLMs, webhooks y un reto de 48 horas.'},
+ {w:'Ago',t:'Dr. Ahorro',d:'Bot de medicamentos con Claude, OCR y scraping.'},
+ {w:'Oct',t:'Paseo y Señales',d:'Videojuego en Railway y capturas RTL-SDR.'},
+ {w:'Nov',t:'Pétalo y Redes',d:'App de finanzas en producción y RIP v2.'},
+ {w:'Dic',t:'CAFEIT y cluster',d:'Scrum en equipo, YugabyteDB en Docker y clientes freelance.'}
+];
+const $=i=>document.getElementById(i);
+const motion=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* loader */
+setTimeout(()=>$('loader').classList.add('out'),motion?1800:50);
+
+/* tarjetas flotantes */
+const spots=innerWidth<700?[[-6,12,-14,.8],[80,9,12,.7],[-4,74,10,.8],[82,72,-10,.8]]:[[3,12,-14,1.2],[84,10,12,.8],[6,60,10,1],[85,56,-10,1.2],[22,80,6,.6],[68,82,-6,.7]];
+$('float').innerHTML=spots.map(([x,y,r,z],i)=>{const p=P[i];return `<div class="fc" data-z="${z}" style="left:${x}%;top:${y}%;transform:rotateY(${r*1.6}deg) rotateZ(${r}deg) scale(${.75+z*.25});animation-delay:${-i*1.1}s"><div class="in" style="background:${p.bg};color:${p.fg}"><small>${p.y}</small><span style="font-size:clamp(14px,1.8vw,22px);text-transform:uppercase">${p.t}</span></div></div>`}).join('');
+if(motion&&matchMedia('(pointer:fine)').matches){const fs=[...document.querySelectorAll('.fc')];addEventListener('mousemove',e=>{const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;fs.forEach(f=>{const z=+f.dataset.z;f.style.translate=`${-dx*40*z}px ${-dy*30*z}px`})})}
+
+/* máquina de escribir */
+const phrases=['todo sistema empieza como una idea.','toda idea merece llegar a producción.','código, datos y un poco de magia.'];
+let pi=0,ci=0,del=false;
+const tw=()=>{const s=phrases[pi];$('tw').textContent=s.slice(0,ci);if(!del&&ci<s.length)ci++;else if(!del){del=true;return setTimeout(tw,1800)}else if(ci>0)ci--;else{del=false;pi=(pi+1)%phrases.length}setTimeout(tw,del?28:62)};
+if(motion)setTimeout(tw,1600);else $('tw').textContent=phrases[0];
+
+/* manifiesto palabra por palabra */
+const m=$('manif'),hl=['idea','producción.','base','datos,','inteligencia','artificial','nube.','funcionando'];
+m.innerHTML=m.textContent.trim().split(/\s+/).map(w=>`<span class="w${hl.includes(w)?' hl':''}">${w}</span>`).join(' ');
+const ws=[...m.querySelectorAll('.w')];
+const onManif=()=>{const r=m.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))};
+if(!motion)ws.forEach(w=>w.classList.add('on'));
+
+/* áreas colgantes */
+let area='all';
+$('hang').innerHTML=AREAS.map(a=>`<div class="hg"><button data-a="${a.id}"><i>${P.filter(p=>p.a.includes(a.id)).length} proyectos</i><b>${a.n}</b><small>${a.d}</small></button></div>`).join('');
+$('hang').addEventListener('click',e=>{const b=e.target.closest('button');if(b){area=b.dataset.a;renderP();$('proyectos').scrollIntoView()}});
+
+/* proyectos */
+const FL=[{id:'all',n:'Todos'},...AREAS];
+const renderP=()=>{
+ $('fl').innerHTML=FL.map(f=>`<button data-a="${f.id}" aria-pressed="${f.id===area}">${f.n}</button>`).join('');
+ const L=P.filter(p=>area==='all'||p.a.includes(area));
+ $('mosaic').innerHTML=L.map(p=>`<button class="ps ${area==='all'?p.sz:''}" data-p="${p.id}" style="color:${p.fg}" aria-label="${p.t}: ver detalle"><div class="art" style="background:${p.bg}">${ICON[p.ic]}</div><div class="cap"><b>${p.t}</b><small>${p.k}</small></div></button>`).join('');
+};
+$('fl').addEventListener('click',e=>{const b=e.target.closest('button');if(b){area=b.dataset.a;renderP()}});
+const dlg=$('dlg');
+$('mosaic').addEventListener('click',e=>{const b=e.target.closest('.ps');if(!b)return;const p=P.find(x=>x.id===b.dataset.p);
+ $('dlgh').style.background=p.bg;$('dlgh').style.color=p.fg;
+ $('dlgk').textContent=p.k+' · '+p.y;$('dlgt').textContent=p.t;
+ $('dlgb').innerHTML=`<p>${p.l}</p><h4>Lo más importante</h4><ul>${p.h.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Stack</h4><div class="tags">${p.st.map(t=>`<span>${t}</span>`).join('')}</div>${p.r?`<a class="act" href="${p.r}" target="_blank" rel="noopener">Ver repositorio →</a>`:'<p class="note">Repositorio privado o entregable académico · demo disponible bajo solicitud.</p>'}`;
+ dlg.showModal?dlg.showModal():dlg.setAttribute('open','')});
+$('dlgx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* abanico */
+let sel=4;
+$('fan').innerHTML=BOT.map((b,i)=>`<button class="fcard" data-i="${i}" style="background:${b.bg};color:${b.fg||C.d};z-index:${i}"><small>${i+1} · ${b.m} 2026</small><b>${b.n}</b><p>${b.t}</p></button>`).join('');
+const fcs=[...document.querySelectorAll('.fcard')];
+const showDet=i=>{sel=i;const b=BOT[i];fcs.forEach((f,j)=>f.setAttribute('aria-pressed',j===i));$('fdet').innerHTML=`<b>${b.t}</b><p>${b.d}</p><p><a href="${GH+b.r}" target="_blank" rel="noopener">Repositorio ${b.r} →</a></p>`};
+$('fan').addEventListener('click',e=>{const b=e.target.closest('.fcard');b&&showDet(+b.dataset.i)});
+const onFan=()=>{const r=$('fanwrap').getBoundingClientRect(),p=motion?Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))):1;const sp=innerWidth<600?.42:1;
+ fcs.forEach((f,i)=>{const k=i-2;f.style.transform=`translateX(${k*p*62*sp}%) translateY(${Math.abs(k)*p*8}%) rotate(${k*p*11}deg)`})};
+showDet(4);
+
+/* trayectoria */
+$('glass').innerHTML=TL.map((t,i)=>`<div class="gl rv" style="transition-delay:${i*.08}s"><small>${t.w} 2026</small><b>${t.t}</b><p>${t.d}</p></div>`).join('');
+
+/* flores */
+const flower=(fill)=>{let d='';const N=12,R=48,a=6;for(let i=0;i<=360;i+=3){const t=i*Math.PI/180,r=R-a+a*Math.cos(N*t);d+=(i?'L':'M')+(50+r*Math.cos(t)).toFixed(2)+' '+(50+r*Math.sin(t)).toFixed(2)}return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}Z" fill="${fill}"/></svg>`};
+const SK=['Python','PostgreSQL','JavaScript','Railway','Supabase','Claude API','Docker','Git','C#','Telegram','Scrum','Cisco Packet Tracer'];
+const cnt=t=>P.filter(p=>p.st.includes(t)||(t==='Claude API'&&p.st.includes('LLM'))).length;
+const fills=[[C.d,C.y],[C.p,C.d],[C.y,C.d],[C.l,C.d],[C.ld,C.c],[C.pd,C.c]];
+$('flowers').innerHTML=SK.map((s,i)=>{const [f,t]=fills[i%fills.length];return `<div class="fw rv" style="color:${t}">${flower(f)}<div><b>${cnt(s)}</b><span>${s==='Cisco Packet Tracer'?'Packet Tracer':s}</span><small>proyecto${cnt(s)===1?'':'s'}</small></div></div>`}).join('');
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* scroll */
+let tick=false;const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{if(motion)onManif();onFan();tick=false})};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+
+renderP();
+}
+</script>
+</body>
+</html>
